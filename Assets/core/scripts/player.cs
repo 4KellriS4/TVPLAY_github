@@ -12,6 +12,7 @@ public class player : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody>();
         _pia = new PlayerInputActions();
+        _pia.Player.Jump.performed += Jump_OnPerformed;
         _pia.Enable();
     }
 
@@ -20,11 +21,16 @@ public class player : MonoBehaviour
     {
         Vector2 _dir = _pia.Player.Move.ReadValue<Vector2>() * _move;
         _rb.linearVelocity = new Vector3(_dir.x, _rb.linearVelocity.y, _dir.y);
-        if (Input.GetKey(KeyCode.Space)) _rb.linearVelocity = new Vector3(_dir.x, _move, _dir.y);
+        ;
     }
         
     private void Awake()
     {
         Debug.Log("Awake");
+    }
+
+    private void Jump_OnPerformed(InputAction.CallbackContext obj)
+    {
+        _rb.AddForce(Vector3.up * _move, ForceMode.Impulse);
     }
 }
